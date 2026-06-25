@@ -29,15 +29,20 @@ export default function App() {
 
   const removeItem = (id) => setBillItems((prev) => prev.filter((i) => i.id !== id));
 
-  const addCustomItem = (item) => {
-    setBillItems((prev) => [...prev, {
+const addCustomItem = (item) => {
+  setBillItems((prev) => [
+    ...prev,
+    {
       id: `custom-${Date.now()}`,
       name: item.name,
+      weight: item.weight,      // <-- ADD THIS
       price: item.price,
       qty: item.qty,
+      type: "veg",              // optional
       isCustom: true,
-    }]);
-  };
+    },
+  ]);
+};
 
   const clearBill = () => {
     setBillItems([]);
